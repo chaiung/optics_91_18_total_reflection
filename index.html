@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>91年指考物理第18題：玻璃半球光學亮區模擬與證明</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --orange-border: #fed7aa;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --violet: #7c3aed;
+      --teal: #0f766e;
+
+      --header-h: 56px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Native MathML typography */
+    math {
+      font-family: 'Cambria Math', 'Latin Modern Math', 'STIX Two Math', 'Times New Roman', serif;
+      font-size: 1.04em;
+      color: inherit;
+    }
+    math[display="block"] {
+      display: block;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+      padding: 10px 8px;
+      font-size: 1.12em;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Inline italic math helper for compact UI labels */
+    .m {
+      font-family: 'Cambria Math', 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1.04em;
+    }
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* ---------- Top Header Bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .seg-btn.active {
+      background: var(--text-main);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill-uncrossed { background: var(--bg-subtle); border-color: var(--border-strong); color: #334155; }
+    .pill-uncrossed .header-dot { background: #64748b; }
+    .pill-inversion { background: var(--orange-soft); border-color: var(--orange-border); color: #9a3412; }
+    .pill-inversion .header-dot { background: var(--orange); }
+    .pill-safe { background: var(--blue-soft); border-color: var(--blue-border); color: #1e40af; }
+    .pill-safe .header-dot { background: var(--blue); }
+    .pill-all { background: var(--emerald-soft); border-color: var(--emerald-border); color: #065f46; }
+    .pill-all .header-dot { background: var(--emerald); }
+
+    /* ---------- Views ---------- */
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* ---------- View 1: Simulation Layout ---------- */
+    #viewSim.active {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - var(--header-h));
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .canvas-pane {
+      position: relative;
+      flex: 1 1 65%;
+      min-width: 0;
+      height: 100%;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #simCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .canvas-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      max-width: calc(100% - 28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch.dashed {
+      border-top: 2px dashed var(--violet);
+      height: 0;
+      opacity: 0.78;
+    }
+
+    .probe-tip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      font-size: 11.5px;
+      line-height: 1.48;
+      padding: 7px 10px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      z-index: 15;
+      display: none;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right control panel */
+    .panel {
+      flex: 0 0 35%;
+      min-width: 340px;
+      max-width: 450px;
+      height: 100%;
+      background: var(--bg-page);
+      overflow-y: auto;
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      border: 1px solid transparent;
+    }
+    .status-banner .header-dot { width: 9px; height: 9px; }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .pill-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .slider-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text-main);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text-main);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-pill {
+      flex: 1 1 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-pill.on {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric.warn { background: var(--orange-soft); border-color: var(--orange-border); }
+    .metric.neg { background: var(--red-soft); border-color: var(--red-border); }
+    .metric.ok { background: var(--emerald-soft); border-color: var(--emerald-border); }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-subtle);
+      line-height: 1.25;
+    }
+    .metric-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric.warn .metric-value { color: #c2410c; }
+    .metric.neg .metric-value { color: var(--red); }
+    .metric.ok .metric-value { color: #047857; }
+
+    .metric-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+
+    /* Dual-tab charts */
+    .chart-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      gap: 4px;
+    }
+    .chart-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .chart-tab.active {
+      color: var(--text-main);
+      border-bottom-color: var(--text-main);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 175px;
+    }
+    #chartCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .chart-note {
+      font-size: 11px;
+      color: var(--text-subtle);
+      line-height: 1.35;
+    }
+
+    /* ---------- View 2: Proof Page ---------- */
+    #viewProof {
+      width: 100%;
+      min-height: calc(100vh - var(--header-h));
+      background: var(--bg-page);
+      padding: 28px 20px 64px;
+    }
+
+    .proof-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .proof-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proof-hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .proof-hero p {
+      font-size: 15px;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+
+    .live-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+    .live-strip strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .proof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proof-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .proof-card p, .proof-card li {
+      font-size: 15px;
+      color: #1e293b;
+      line-height: 1.78;
+    }
+
+    .proof-card ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .svg-figure {
+      margin: 6px auto 2px;
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px 8px;
+      text-align: center;
+    }
+    .svg-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-top: 6px;
+    }
+
+    /* 3-Regime comparison cards */
+    .regime-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .regime-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .regime-item.warn {
+      background: #fffaf5;
+      border-color: var(--orange-border);
+    }
+    .regime-item.ok {
+      background: #f6fef9;
+      border-color: var(--emerald-border);
+    }
+    .regime-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .regime-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .jump-btn:hover {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .proof-callout {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      color: #1e3a8a;
+      line-height: 1.72;
+    }
+
+    .proof-footer {
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .back-btn {
+      border: 1px solid var(--text-main);
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .back-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 0 12px;
+      }
+      .app-title {
+        font-size: 14.5px;
+      }
+      .topbar-right {
+        display: none;
+      }
+      #viewSim.active {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .canvas-pane {
+        flex: none;
+        width: 100%;
+        height: 62vh;
+        min-height: 400px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .panel {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: auto;
+        overflow-y: visible;
+      }
+      .proof-hero, .proof-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="app-title">91年指考物理第18題</div>
+      <div class="seg-toggle" role="group" aria-label="檢視切換">
+        <button id="tabSim" class="seg-btn active" type="button" aria-pressed="true">模擬演示</button>
+        <button id="tabProof" class="seg-btn" type="button" aria-pressed="false">證明過程</button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="headerRegimePill" class="header-pill pill-inversion">
+        <span class="header-dot"></span>
+        <span id="headerRegimeText">過渡反轉區</span>
+      </div>
+      <div id="headerParamPill" class="header-pill" style="display:none;">
+        <span id="headerParamText">n = 1.50，D = 1.50R</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INTERACTIVE SIMULATION -->
+  <main id="viewSim" class="view-section active">
+    <div class="canvas-pane">
+      <div class="canvas-hint">上下拖曳屏幕 <span class="m">S</span> 調整 <span class="m">D</span>；滑鼠移過入射光束可檢視單光線</div>
+      <canvas id="simCanvas"></canvas>
+      <div id="probeTip" class="probe-tip"></div>
+      <div class="canvas-legend">
+        <span class="legend-item"><span class="swatch" style="background:rgba(37,99,235,0.55);"></span>一般折射光線</span>
+        <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span>臨界光線 <span class="m">θ</span>→<span class="m">θ<sub>c</sub><sup>−</sup></span></span>
+        <span class="legend-item"><span class="swatch" style="background:#ea580c;"></span>實際最遠光線（未過軸）</span>
+        <span class="legend-item"><span class="swatch dashed"></span>全反射光線</span>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div id="statusBanner" class="status-banner pill-inversion">
+        <span class="header-dot"></span>
+        <span id="statusText">過渡反轉區：內側未過軸光線打得比臨界光線更遠</span>
+      </div>
+
+      <section class="card">
+        <div class="card-label">情境預設</div>
+        <div class="preset-grid">
+          <button class="pill-btn" data-n="1.50" data-d="1.20" type="button">1.20<span class="m">R</span> (未過軸)</button>
+          <button class="pill-btn active" data-n="1.50" data-d="1.50" type="button">1.50<span class="m">R</span> (反轉區)</button>
+          <button class="pill-btn" data-n="1.50" data-d="3.00" type="button">3.00<span class="m">R</span> (題設區)</button>
+          <button class="pill-btn" data-n="1.10" data-d="3.00" type="button"><span class="m">n</span>=1.10 反例</button>
+        </div>
+
+        <div class="slider-group" style="margin-top:2px;">
+          <div class="slider-head">
+            <span>玻璃折射率 <span class="m">n</span></span>
+            <span class="slider-val" id="valN">1.50</span>
+          </div>
+          <input id="sliderN" type="range" min="1.05" max="2.00" step="0.01" value="1.50" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>屏幕距離 <span class="m">D</span> / <span class="m">R</span></span>
+            <span class="slider-val"><span id="valD">1.50</span> <span class="m">R</span></span>
+          </div>
+          <input id="sliderD" type="range" min="1.05" max="4.00" step="0.01" value="1.50" />
+        </div>
+
+        <div class="toggle-row" style="margin-top:2px;">
+          <button id="togTIR" class="toggle-pill on" type="button">全反射光線</button>
+          <button id="togNormal" class="toggle-pill on" type="button">法線與角度</button>
+          <button id="togFocus" class="toggle-pill on" type="button">焦點標記</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">即時數值驗證</div>
+        <div class="metrics-grid">
+          <div class="metric" id="cardActual">
+            <div class="metric-label">實際亮區半徑 <span class="m">r</span> / <span class="m">R</span></div>
+            <div class="metric-value" id="metricActual">0.287</div>
+            <div class="metric-sub" id="metricActualSub">主導角 <span class="m">θ</span><sub>max</sub> = 30.0°</div>
+          </div>
+          <div class="metric warn" id="cardOptD">
+            <div class="metric-label">選項 (D) 預測 / <span class="m">R</span></div>
+            <div class="metric-value" id="metricOptD">0.177</div>
+            <div class="metric-sub" id="metricOptDSub">≠ 實際 <span class="m">r</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">交軸區間 <span class="m">y<sub>f</sub></span>(<span class="m">θ<sub>c</sub></span>) ～ <span class="m">y<sub>f</sub></span>(0)</div>
+            <div class="metric-value" id="metricRange" style="font-size:13.2px;">1.34 ～ 3.00 R</div>
+            <div class="metric-sub">臨界角 <span class="m">θ<sub>c</sub></span> = <span id="metricThetaC">41.8°</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">是否滿足 <span class="m">D</span> &gt; 3<span class="m">R</span></div>
+            <div class="metric-value" id="metricGt3" style="font-size:13.2px;">否</div>
+            <div class="metric-sub" id="metricThresh">轉折 1.57 / 充分 1.94 R</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chart-tabs">
+          <button class="chart-tab active" data-chart="xtheta" type="button">|<span class="m">x</span>(<span class="m">θ</span>)| 分布圖</button>
+          <button class="chart-tab" data-chart="rd" type="button"><span class="m">r</span>(<span class="m">D</span>) 驗證圖</button>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartCanvas"></canvas>
+        </div>
+        <div class="chart-note" id="chartNote"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- VIEW 2: MATHEMATICAL PROOF PAGE -->
+  <main id="viewProof" class="view-section">
+    <div class="proof-container">
+      <div class="proof-hero">
+        <h1>為何題目需要加上 <math><mi>D</mi><mo>&gt;</mo><mn>3</mn><mi>R</mi></math> 的限制條件？</h1>
+        <p>
+          這道題目加上 <strong><math><mi>D</mi><mo>&gt;</mo><mn>3</mn><mi>R</mi></math></strong>，最核心的目的在於<strong>確保所有能射出玻璃半球的折射光線，在抵達屏幕 <math><mi>S</mi></math> 前都已經穿過光軸</strong>——其中的數字 <math><mn>3</mn><mi>R</mi></math> 正是對應一般玻璃（<math><mi>n</mi><mo>≈</mo><mn>1.5</mn></math>）從球心 <math><mi>O</mi></math> 量起的<strong>近軸焦點位置</strong>。如此一來，才能嚴格保證亮區的邊界是由<strong>臨界光線（掠射光線）</strong>唯一決定，即選項 <strong>(D)</strong>
+          <math><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mi>D</mi><mo>−</mo><mi>n</mi><mi>R</mi></math>。
+        </p>
+        <div class="live-strip" id="proofLiveStrip">
+          <span>目前模擬參數：</span>
+          <span><math><mi>n</mi></math> = <strong id="pLiveN">1.50</strong></span>
+          <span><math><mi>D</mi></math> = <strong id="pLiveD">1.50R</strong></span>
+          <span><math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></math> = <strong id="pLiveYfc">1.34R</strong></span>
+          <span><math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo></math> = <strong id="pLiveYf0">3.00R</strong></span>
+          <span>實際 <math><mi>r</mi></math> = <strong id="pLiveR">0.287R</strong></span>
+          <span>選項 (D) = <strong id="pLiveOptD">0.177R</strong></span>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <section class="proof-card">
+        <h2><span class="sec-num">1</span>所有折射光線交光軸的位置 <math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo></math></h2>
+        <p>
+          以球心 <math><mi>O</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> 為原點、光軸為 <math><mo>+</mo><mi>y</mi></math> 軸、屏幕位於 <math><mi>y</mi><mo>=</mo><mi>D</mi></math>。距離光軸 <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mi>R</mi><mi mathvariant="normal">sin</mi><mi>θ</mi></math> 的平行光垂直進入平面底面後不偏折，射到半球面 <math><mi>P</mi><mo>(</mo><mi>R</mi><mi mathvariant="normal">sin</mi><mi>θ</mi><mo>,</mo><mi>R</mi><mi mathvariant="normal">cos</mi><mi>θ</mi><mo>)</mo></math> 時的入射角正好是 <math><mi>θ</mi></math>。
+        </p>
+
+        <figure class="svg-figure">
+          <svg viewBox="0 0 460 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="玻璃半球折射幾何示意圖">
+            <!-- Optical axis -->
+            <line x1="210" y1="16" x2="210" y2="270" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4" />
+            <!-- Screen S -->
+            <line x1="65" y1="42" x2="365" y2="42" stroke="#0f172a" stroke-width="2" />
+            <text x="72" y="34" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">S</text>
+            <text x="372" y="46" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12.5" fill="#475569">y = D</text>
+
+            <!-- Hemisphere -->
+            <path d="M 105 230 A 105 105 0 0 1 315 230 Z" fill="rgba(186,230,253,0.35)" stroke="#0284c7" stroke-width="1.8" />
+            <text x="155" y="210" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="14" fill="#0369a1">n</text>
+
+            <!-- Origin O -->
+            <circle cx="210" cy="230" r="3" fill="#0f172a" />
+            <text x="195" y="246" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">O</text>
+
+            <!-- Point P at theta = 32 deg -> x = 210 + 105*sin32 = 265.6, y = 230 - 105*cos32 = 141.0 -->
+            <!-- Outward radial normal line OP extended -->
+            <line x1="210" y1="230" x2="296" y2="92" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+            <text x="234" y="182" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="13" fill="#334155">R</text>
+
+            <!-- Incident vertical ray -->
+            <line x1="265.6" y1="272" x2="265.6" y2="141" stroke="#2563eb" stroke-width="2" />
+            <polygon points="265.6,246 261.6,255 269.6,255" fill="#2563eb" />
+            <!-- Upward dashed extension inside glass for angle theta -->
+            <line x1="265.6" y1="141" x2="265.6" y2="100" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="3,3" />
+
+            <!-- Refracted ray from P(265.6,141) to F(210, 74) and continuing to screen S -->
+            <!-- Slope: alpha = arcsin(1.5*sin32) = 52.6 deg, beta = alpha - theta = 20.6 deg -->
+            <!-- Using exact visual angle toward F(210, 70) -->
+            <line x1="265.6" y1="141" x2="178" y2="42" stroke="#dc2626" stroke-width="2" />
+            <circle cx="210" cy="78" r="3.6" fill="#dc2626" />
+            <text x="158" y="81" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="13" fill="#dc2626">F(0, y<tspan dy="3" font-size="9.5">f</tspan><tspan dy="-3">)</tspan></text>
+
+            <!-- Point P -->
+            <circle cx="265.6" cy="141" r="3.6" fill="#0f172a" />
+            <text x="273" y="145" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="13.5" fill="#0f172a">P</text>
+
+            <!-- Angle labels -->
+            <text x="268" y="122" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12.5" fill="#2563eb">θ</text>
+            <text x="252" y="114" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12.5" fill="#dc2626">α</text>
+            <text x="215" y="106" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12.5" fill="#0f766e">β</text>
+
+            <!-- Bottom x0 dimension -->
+            <line x1="210" y1="258" x2="265.6" y2="258" stroke="#475569" stroke-width="1" />
+            <text x="223" y="272" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="11.5" fill="#475569">x<tspan dy="2" font-size="9">0</tspan><tspan dy="-2"> = R sin θ</tspan></text>
+          </svg>
+          <figcaption class="svg-caption">圖 1：垂直入射光於半球面 <math><mi>P</mi></math> 處折射，向光軸偏折角為 <math><mi>β</mi><mo>=</mo><mi>α</mi><mo>−</mo><mi>θ</mi></math>。</figcaption>
+        </figure>
+
+        <ul>
+          <li>當 <math><mi>θ</mi><mo>≥</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>=</mo><mi mathvariant="normal">arcsin</mi><mo>(</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>)</mo></math> 時發生全反射（第 3 節將證明它們永遠不會從球面射出至屏幕）。</li>
+          <li>當 <math><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><msub><mi>θ</mi><mi>c</mi></msub></math> 時光線折射進入空氣，折射角 <math><mi>α</mi><mo>=</mo><mi mathvariant="normal">arcsin</mi><mo>(</mo><mi>n</mi><mi mathvariant="normal">sin</mi><mi>θ</mi><mo>)</mo></math>，光線向光軸偏折的角度為 <math><mi>β</mi><mo>=</mo><mi>α</mi><mo>−</mo><mi>θ</mi></math>。</li>
+        </ul>
+
+        <p>由正弦定理，這條折射光線交光軸於：</p>
+        <math display="block">
+          <msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><mi>R</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow>
+            <mrow><mi mathvariant="normal">sin</mi><mo>(</mo><mi>α</mi><mo>−</mo><mi>θ</mi><mo>)</mo></mrow>
+          </mfrac>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><mi>n</mi><mi>R</mi></mrow>
+            <mrow><mi>n</mi><mi mathvariant="normal">cos</mi><mi>θ</mi><mo>−</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mi>θ</mi></mrow></msqrt></mrow>
+          </mfrac>
+        </math>
+
+        <p>
+          對 <math><mi>θ</mi></math> 微分（利用 <math><msup><mi>n</mi><mn>2</mn></msup><msup><mi mathvariant="normal">cos</mi><mn>2</mn></msup><mi>θ</mi><mo>−</mo><msup><mi mathvariant="normal">cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></math>）可驗證：
+        </p>
+        <math display="block">
+          <mfrac><mrow><mi>d</mi><mi>β</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac>
+          <mo>=</mo>
+          <mfrac><mrow><mi>n</mi><mi mathvariant="normal">cos</mi><mi>θ</mi></mrow><mrow><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></mfrac>
+          <mo>−</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn>
+        </math>
+        <p>
+          同時分母 <math><mi>g</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi mathvariant="normal">cos</mi><mi>θ</mi><mo>−</mo><mi mathvariant="normal">cos</mi><mi>α</mi></math> 滿足
+          <math><mi>g</mi><mo>′</mo><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi mathvariant="normal">sin</mi><mi>θ</mi><mfrac><mrow><mi>d</mi><mi>β</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>&gt;</mo><mn>0</mn></math>。
+          因此隨入射角 <math><mi>θ</mi></math> 從 <math><mn>0</mn></math> 增至 <math><msub><mi>θ</mi><mi>c</mi></msub></math>，<strong>偏折角 <math><mi>β</mi><mo>=</mo><mi>α</mi><mo>−</mo><mi>θ</mi></math> 嚴格遞增，而交點高度 <math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo></math> 嚴格遞減</strong>，所有折射光線都匯聚在以下區間內穿過光軸：
+        </p>
+        <math display="block">
+          <mfrac><mrow><mi>n</mi><mi>R</mi></mrow><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mfrac>
+          <mo>&lt;</mo>
+          <msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo>
+          <mo>≤</mo>
+          <mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac>
+        </math>
+        <ul>
+          <li>
+            <strong>下界（臨界光線 <math><mi>θ</mi><mo>→</mo><msubsup><mi>θ</mi><mi>c</mi><mo>−</mo></msubsup></math>）</strong>：
+            <math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mfrac></math>；對 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math> 玻璃而言約為 <math><mn>1.34</mn><mi>R</mi></math>。
+          </li>
+          <li>
+            <strong>上界（近軸光線 <math><mi>θ</mi><mo>→</mo><mn>0</mn></math>）</strong>：
+            <math><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>。若套單球面折射公式
+            <math><mfrac><mi>n</mi><mo>∞</mo></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>q</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow><mrow><mo>−</mo><mi>R</mi></mrow></mfrac></math>
+            得像距 <math><mi>q</mi><mo>=</mo><mfrac><mi>R</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>，加上頂點至球心距離 <math><mi>R</mi></math> 同樣是 <math><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>。<strong>代入一般玻璃 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math>，恰好就是 <math><mn>3</mn><mi>R</mi></math>！</strong>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="proof-card">
+        <h2><span class="sec-num">2</span>為何「臨界光線已過光軸」還不夠？（球面像差的邊界反轉）</h2>
+        <p>
+          每一條折射光線打在屏幕 <math><mi>y</mi><mo>=</mo><mi>D</mi></math> 上的橫座標，可寫成極簡潔的形式：
+        </p>
+        <math display="block">
+          <mi>x</mi><mo>(</mo><mi>θ</mi><mo>;</mo><mi>D</mi><mo>)</mo>
+          <mo>=</mo>
+          <mo>−</mo><mo>(</mo><mi>D</mi><mo>−</mo><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo><mo>)</mo>
+          <mi mathvariant="normal">tan</mi><mo>(</mo><mi>α</mi><mo>−</mo><mi>θ</mi><mo>)</mo>
+        </math>
+        <p>
+          而亮區半徑則是
+          <math><mi>r</mi><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><msub><mi>θ</mi><mi>c</mi></msub></mrow></munder><mo>|</mo><mi>x</mi><mo>(</mo><mi>θ</mi><mo>;</mo><mi>D</mi><mo>)</mo><mo>|</mo></math>。
+          以 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math> 為例，隨屏幕距離 <math><mi>D</mi></math> 不同，亮區邊界會經歷三個階段：
+        </p>
+
+        <div class="regime-list">
+          <div class="regime-item">
+            <div class="regime-head">
+              <span class="regime-title">① <math><mi>R</mi><mo>&lt;</mo><mi>D</mi><mo>≤</mo><mn>1.34</mn><mi>R</mi></math>（均未過軸）</span>
+              <button class="jump-btn" data-jump-n="1.50" data-jump-d="1.20" type="button">在模擬器中檢視 →</button>
+            </div>
+            <p>所有折射光線都在光軸同側收斂，臨界光線還沒跨過光軸（選項 (D) 為負值，毫無物理意義）。</p>
+          </div>
+
+          <div class="regime-item warn">
+            <div class="regime-head">
+              <span class="regime-title">② <math><mn>1.34</mn><mi>R</mi><mo>&lt;</mo><mi>D</mi><mo>≲</mo><mn>1.58</mn><mi>R</mi></math>（過渡反轉區，最容易忽略的陷阱！）</span>
+              <button class="jump-btn" data-jump-n="1.50" data-jump-d="1.50" data-jump-probe="30" type="button">在模擬器中檢視 →</button>
+            </div>
+            <p>
+              雖然臨界光線已經跨過光軸、式子 <math><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mi>D</mi><mo>−</mo><mi>n</mi><mi>R</mi></math> 已變成正值，但<strong>內側尚未穿過光軸的光線在另一側打得更遠</strong>。例如取 <math><mi>D</mi><mo>=</mo><mn>1.5</mn><mi>R</mi></math> 時：臨界光線距光軸僅
+              <math><mo>|</mo><mi>x</mi><mo>(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo><mo>|</mo><mo>=</mo><mo>(</mo><mfrac><msqrt><mn>5</mn></msqrt><mn>2</mn></mfrac><mo>×</mo><mn>1.5</mn><mo>−</mo><mn>1.5</mn><mo>)</mo><mi>R</mi><mo>≈</mo><mn>0.177</mn><mi>R</mi></math>，
+              但 <math><mi>θ</mi><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup></math> 的光線尚未過軸，打在離軸 <math><mi>x</mi><mo>(</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>)</mo><mo>≈</mo><mn>0.287</mn><mi>R</mi></math> 處。此時亮區半徑並不是選項 (D)！
+            </p>
+          </div>
+
+          <div class="regime-item ok">
+            <div class="regime-head">
+              <span class="regime-title">③ <math><mi>D</mi><mo>≥</mo><mn>3</mn><mi>R</mi></math>（全部已過軸）</span>
+              <button class="jump-btn" data-jump-n="1.50" data-jump-d="3.00" type="button">在模擬器中檢視 →</button>
+            </div>
+            <p>
+              此時對所有 <math><mi>θ</mi><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></math>，因子 <math><mo>(</mo><mi>D</mi><mo>−</mo><msub><mi>y</mi><mi>f</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo><mo>)</mo><mo>&gt;</mo><mn>0</mn></math> 與 <math><mi mathvariant="normal">tan</mi><mo>(</mo><mi>α</mi><mo>−</mo><mi>θ</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math> <strong>同時隨 <math><mi>θ</mi></math> 嚴格遞增</strong>，因此乘積 <math><mo>|</mo><mi>x</mi><mo>(</mo><mi>θ</mi><mo>;</mo><mi>D</mi><mo>)</mo><mo>|</mo></math> 必定在 <math><mi>θ</mi><mo>→</mo><msubsup><mi>θ</mi><mi>c</mi><mo>−</mo></msubsup></math> 取到唯一最大值：
+            </p>
+            <math display="block">
+              <mi>r</mi><mo>=</mo><mo>|</mo><mi>x</mi><mo>(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>;</mo><mi>D</mi><mo>)</mo><mo>|</mo>
+              <mo>=</mo>
+              <mrow><mo>(</mo><mi>D</mi><mo>−</mo><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mfrac><mo>)</mo></mrow>
+              <msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt>
+              <mo>=</mo>
+              <msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mi>D</mi><mo>−</mo><mi>n</mi><mi>R</mi>
+            </math>
+          </div>
+        </div>
+
+        <div class="proof-callout">
+          <strong>更緊緻的充分條件：</strong>因為任何還沒過軸的光線必定落在 <math><mi>x</mi><mo>&lt;</mo><mi>R</mi><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mi>c</mi></msub><mo>=</mo><mfrac><mi>R</mi><mi>n</mi></mfrac></math> 之內，只要滿足
+          <math><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mi>D</mi><mo>−</mo><mi>n</mi><mi>R</mi><mo>≥</mo><mfrac><mi>R</mi><mi>n</mi></mfrac><mo>⟺</mo><mi>D</mi><mo>≥</mo><mfrac><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mi>R</mi></mrow><mrow><mi>n</mi><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></mfrac></math>
+          （對 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math> 約 <math><mn>1.94</mn><mi>R</mi></math>；數值精確轉折點則在約 <math><mn>1.58</mn><mi>R</mi></math>），選項 (D) 就已經是正確答案。命題者直接寫 <strong><math><mi>D</mi><mo>&gt;</mo><mn>3</mn><mi>R</mi></math></strong>，順應 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math> 的近軸焦點位置，也免去學生與未過軸內側光線比大小的困擾。
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="proof-card">
+        <h2><span class="sec-num">3</span>補充檢視 — 未指定 <math><mi>n</mi></math> 的微小漏洞與全反射光線</h2>
+
+        <p><strong>（一）未給定 <math><mi>n</mi></math> 下界的嚴謹性問題：</strong></p>
+        <p>
+          題幹只寫「玻璃」而沒明寫 <math><mi>n</mi><mo>=</mo><mn>1.5</mn></math>。對於一般玻璃（<math><mi>n</mi><mo>≈</mo><mn>1.45</mn><mo>–</mo><mn>1.9</mn></math>）乃至水（<math><mi>n</mi><mo>≈</mo><mn>1.33</mn></math>，上述充分門檻為 <math><mn>2.36</mn><mi>R</mi></math>），<math><mi>D</mi><mo>&gt;</mo><mn>3</mn><mi>R</mi></math> 都綽綽有餘；但若純粹把 <math><mi>n</mi><mo>&gt;</mo><mn>1</mn></math> 當作任意數學參數，解
+          <math><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><msqrt><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>3</mn></math>
+          得 <math><mi>n</mi><mo>≈</mo><mn>1.209</mn></math>。例如取 <math><mi>n</mi><mo>=</mo><mn>1.1</mn><mo>,</mo><mi>D</mi><mo>=</mo><mn>3</mn><mi>R</mi></math> 時，選項 (D) 算出來僅 <math><mn>0.275</mn><mi>R</mi></math>，卻小於 <math><mi>θ</mi><mo>=</mo><msup><mn>45</mn><mo>∘</mo></msup></math> 光線在另一側的約 <math><mn>0.463</mn><mi>R</mi></math>；若 <math><mi>n</mi><mo>≤</mo><mfrac><mn>3</mn><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>≈</mo><mn>1.061</mn></math>，甚至連臨界光線都還沒過光軸。所以 <math><mi>D</mi><mo>&gt;</mo><mn>3</mn><mi>R</mi></math> 本質上是隱含了一般玻璃 <math><mi>n</mi><mo>≈</mo><mn>1.5</mn></math> 的前提。
+        </p>
+        <div>
+          <button class="jump-btn" data-jump-n="1.10" data-jump-d="3.00" data-jump-probe="45" type="button">在模擬器中檢視 n = 1.10, D = 3R →</button>
+        </div>
+
+        <p style="margin-top:8px;"><strong>（二）全反射光線（<math><mi>θ</mi><mo>≥</mo><msub><mi>θ</mi><mi>c</mi></msub></math>）會不會後來再從球面射出？</strong></p>
+        <p>
+          <strong>不會。</strong>不論光線是在「以 <math><mi>O</mi></math> 為球心的球面」或「通過 <math><mi>O</mi></math> 的底面平面」發生反射，光線到球心 <math><mi>O</mi></math> 的垂直距離（光學角動量）
+          <math><mi>b</mi><mo>=</mo><mi>R</mi><mi mathvariant="normal">sin</mi><mi>θ</mi></math>
+          都會完全守恆。因此全反射光線之後每次撞回球面，入射角永遠仍是原來的 <math><mi>θ</mi><mo>≥</mo><msub><mi>θ</mi><mi>c</mi></msub></math>，絕不可能從球面折射射出到屏幕 <math><mi>S</mi></math>，最多只能反射後從底面平面向下漏出。
+        </p>
+
+        <figure class="svg-figure">
+          <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全反射光學角動量 b = R sin theta 守恆示意圖">
+            <!-- Hemisphere -->
+            <path d="M 90 158 A 120 120 0 0 1 330 158 Z" fill="rgba(237,233,254,0.38)" stroke="#7c3aed" stroke-width="1.6" />
+            <!-- Optical axis -->
+            <line x1="210" y1="22" x2="210" y2="176" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />
+            <!-- Origin O -->
+            <circle cx="210" cy="158" r="3" fill="#0f172a" />
+            <text x="202" y="176" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="13" fill="#0f172a">O</text>
+
+            <!-- Incoming TIR ray at x0 = 0.8 -> x = 210 + 96 = 306, y = 158 - 72 = 86 -->
+            <line x1="306" y1="192" x2="306" y2="86" stroke="#7c3aed" stroke-width="2" />
+            <!-- Reflected chord inside sphere: bounces to bottom or other side -->
+            <line x1="306" y1="86" x2="122" y2="158" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3" />
+            <!-- Perpendicular distance b from O to reflected ray -->
+            <line x1="210" y1="158" x2="180.5" y2="125" stroke="#0f766e" stroke-width="1.3" />
+            <text x="172" y="142" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12" fill="#0f766e">b = R sin θ</text>
+            <!-- Exiting downward from flat bottom -->
+            <line x1="122" y1="158" x2="92" y2="195" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3" />
+
+            <!-- Radial normal at hit point -->
+            <line x1="210" y1="158" x2="306" y2="86" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3" />
+            <circle cx="306" cy="86" r="3.2" fill="#7c3aed" />
+            <text x="313" y="84" font-family="Cambria Math, Times New Roman, serif" font-style="italic" font-size="12" fill="#5b21b6">θ ≥ θ<tspan dy="2" font-size="9">c</tspan></text>
+          </svg>
+          <figcaption class="svg-caption">圖 2：全反射光線到球心 <math><mi>O</mi></math> 的垂直距離 <math><mi>b</mi><mo>=</mo><mi>R</mi><mi mathvariant="normal">sin</mi><mi>θ</mi></math> 守恆，絕不會再次由球面射出。</figcaption>
+        </figure>
+      </section>
+
+      <div class="proof-footer">
+        <button id="btnBackToSim" class="back-btn" type="button">← 返回互動模擬</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- State ----------
+      const state = {
+        view: 'sim', // 'sim' | 'proof'
+        n: 1.50,
+        D: 1.50,
+        showTIR: true,
+        showNormal: true,
+        showFocus: true,
+        chartTab: 'xtheta',
+        probeTheta: null,
+        probeSide: 1,
+        draggingScreen: false
+      };
+
+      const SAMPLES = 600;
+      const EPS_CRIT = 1e-4;
+
+      // ---------- DOM Elements ----------
+      const tabSim = document.getElementById('tabSim');
+      const tabProof = document.getElementById('tabProof');
+      const viewSim = document.getElementById('viewSim');
+      const viewProof = document.getElementById('viewProof');
+      const btnBackToSim = document.getElementById('btnBackToSim');
+
+      const headerRegimePill = document.getElementById('headerRegimePill');
+      const headerRegimeText = document.getElementById('headerRegimeText');
+      const headerParamPill = document.getElementById('headerParamPill');
+      const headerParamText = document.getElementById('headerParamText');
+
+      const simCanvas = document.getElementById('simCanvas');
+      const simCtx = simCanvas.getContext('2d');
+      const chartCanvas = document.getElementById('chartCanvas');
+      const chartCtx = chartCanvas.getContext('2d');
+      const probeTip = document.getElementById('probeTip');
+
+      const sliderN = document.getElementById('sliderN');
+      const sliderD = document.getElementById('sliderD');
+      const valN = document.getElementById('valN');
+      const valD = document.getElementById('valD');
+
+      const presetBtns = Array.from(document.querySelectorAll('.preset-grid .pill-btn'));
+      const togTIR = document.getElementById('togTIR');
+      const togNormal = document.getElementById('togNormal');
+      const togFocus = document.getElementById('togFocus');
+      const chartTabs = Array.from(document.querySelectorAll('.chart-tab'));
+      const jumpBtns = Array.from(document.querySelectorAll('.jump-btn'));
+
+      const statusBanner = document.getElementById('statusBanner');
+      const statusText = document.getElementById('statusText');
+      const cardOptD = document.getElementById('cardOptD');
+      const metricActual = document.getElementById('metricActual');
+      const metricActualSub = document.getElementById('metricActualSub');
+      const metricOptD = document.getElementById('metricOptD');
+      const metricOptDSub = document.getElementById('metricOptDSub');
+      const metricRange = document.getElementById('metricRange');
+      const metricThetaC = document.getElementById('metricThetaC');
+      const metricGt3 = document.getElementById('metricGt3');
+      const metricThresh = document.getElementById('metricThresh');
+      const chartNote = document.getElementById('chartNote');
+
+      // Proof live strip elements
+      const pLiveN = document.getElementById('pLiveN');
+      const pLiveD = document.getElementById('pLiveD');
+      const pLiveYfc = document.getElementById('pLiveYfc');
+      const pLiveYf0 = document.getElementById('pLiveYf0');
+      const pLiveR = document.getElementById('pLiveR');
+      const pLiveOptD = document.getElementById('pLiveOptD');
+
+      // ---------- Physics Helpers (R = 1) ----------
+      function getThetaC(n) { return Math.asin(1 / n); }
+      function yfCrit(n) { return n / Math.sqrt(n * n - 1); }
+      function yfParaxial(n) { return n / (n - 1); }
+      function optDValue(n, D) { return Math.sqrt(n * n - 1) * D - n; }
+      function dSuff(n) { return (n * n + 1) / (n * Math.sqrt(n * n - 1)); }
+
+      function yfOfTheta(theta, n) {
+        if (theta < 1e-7) return n / (n - 1);
+        const s = Math.sin(theta);
+        const c = Math.cos(theta);
+        const disc = Math.max(0, 1 - n * n * s * s);
+        return n / (n * c - Math.sqrt(disc));
+      }
+
+      function xOnScreen(theta, n, D) {
+        const s = Math.sin(theta);
+        const c = Math.cos(theta);
+        const alpha = Math.asin(Math.min(1, n * s));
+        return s - (D - c) * Math.tan(alpha - theta);
+      }
+
+      function analyzeAt(n, D) {
+        const thetaC = getThetaC(n);
+        const maxTheta = Math.max(1e-5, thetaC - EPS_CRIT);
+        let maxR = 0;
+        let thetaStar = 0;
+        let maxUncrossed = 0;
+        let thetaUncrossed = 0;
+
+        for (let i = 0; i <= SAMPLES; i++) {
+          const th = (i / SAMPLES) * maxTheta;
+          const x = xOnScreen(th, n, D);
+          const ax = Math.abs(x);
+          if (x >= 0 && ax > maxUncrossed) {
+            maxUncrossed = ax;
+            thetaUncrossed = th;
+          }
+          if (ax > maxR) {
+            maxR = ax;
+            thetaStar = th;
+          }
+        }
+
+        const critVal = optDValue(n, D);
+        const critAbs = Math.abs(critVal);
+        const yfc = yfCrit(n);
+        const yf0 = yfParaxial(n);
+        const isCritWinning = D > yfc && (critVal >= maxR - 1e-4);
+
+        return {
+          thetaC, maxR, thetaStar, maxUncrossed, thetaUncrossed,
+          critVal, critAbs, yfc, yf0, isCritWinning
+        };
+      }
+
+      function maxUncrossedAt(n, D) {
+        const thetaC = getThetaC(n);
+        const maxTheta = Math.max(1e-5, thetaC - EPS_CRIT);
+        let m = 0;
+        for (let i = 0; i <= SAMPLES; i++) {
+          const th = (i / SAMPLES) * maxTheta;
+          const x = xOnScreen(th, n, D);
+          if (x > m) m = x;
+        }
+        return m;
+      }
+
+      function computeDExact(n) {
+        let lo = yfCrit(n);
+        let hi = dSuff(n);
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (optDValue(n, mid) - maxUncrossedAt(n, mid) >= 0) hi = mid;
+          else lo = mid;
+          if (hi - lo < 1e-4) break;
+        }
+        return 0.5 * (lo + hi);
+      }
+
+      function traceTIRRay(x0, n, maxBounces = 12) {
+        const pts = [{ x: x0, y: -0.35 }];
+        let px = x0;
+        let py = Math.sqrt(Math.max(0, 1 - x0 * x0));
+        pts.push({ x: px, y: py });
+        let dx = 0, dy = 1, surface = 'sphere';
+
+        for (let b = 0; b < maxBounces; b++) {
+          if (surface === 'sphere') {
+            const dot = dx * px + dy * py;
+            dx -= 2 * dot * px;
+            dy -= 2 * dot * py;
+          } else {
+            if (Math.abs(dx) < 1 / n) {
+              const sinOut = n * dx;
+              const cosOut = Math.sqrt(Math.max(0, 1 - sinOut * sinOut));
+              pts.push({ x: px + sinOut * 0.45, y: py - cosOut * 0.45 });
+              break;
+            }
+            dy = -dy;
+          }
+          const len = Math.hypot(dx, dy) || 1;
+          dx /= len; dy /= len;
+
+          let tBase = Infinity;
+          if (dy < -1e-9 && surface !== 'base') {
+            const tb = -py / dy;
+            if (tb > 1e-6 && Math.abs(px + dx * tb) <= 1 + 1e-6) tBase = tb;
+          }
+
+          let tSphere = Infinity;
+          const pd = px * dx + py * dy;
+          const disc = pd * pd - (px * px + py * py - 1);
+          if (disc >= 0) {
+            const sd = Math.sqrt(disc);
+            for (const t of [-pd - sd, -pd + sd]) {
+              if (t > 1e-6 && py + dy * t >= -1e-6) tSphere = Math.min(tSphere, t);
+            }
+          }
+
+          const tNext = Math.min(tBase, tSphere);
+          if (!isFinite(tNext)) break;
+          px += dx * tNext;
+          py += dy * tNext;
+          if (tBase <= tSphere) {
+            py = 0;
+            surface = 'base';
+          } else {
+            const rl = Math.hypot(px, py) || 1;
+            px /= rl; py /= rl;
+            surface = 'sphere';
+          }
+          pts.push({ x: px, y: py });
+        }
+        return pts;
+      }
+
+      // ---------- Canvas Helpers ----------
+      let viewTransform = null;
+
+      function resizeCanvas(canvas, ctx) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) return null;
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { width: rect.width, height: rect.height };
+      }
+
+      function computeTransform(width, height) {
+        const yMin = -0.44;
+        const yMax = Math.max(3.25, state.D + 0.42);
+        const xMin = -1.72;
+        const xMax = 1.88;
+        const padL = 24, padR = 28, padT = 50, padB = 46;
+        const availW = Math.max(80, width - padL - padR);
+        const availH = Math.max(80, height - padT - padB);
+        const scale = Math.min(availW / (xMax - xMin), availH / (yMax - yMin));
+        const cx = padL + availW * 0.5 - 0.08 * scale;
+        const yBottom = height - padB - (-yMin) * scale;
+        return {
+          scale, cx, yBottom, yMin, yMax,
+          toX: (wx) => cx + wx * scale,
+          toY: (wy) => yBottom - wy * scale,
+          toWX: (sx) => (sx - cx) / scale,
+          toWY: (sy) => (yBottom - sy) / scale
+        };
+      }
+
+      function drawDoubleArrow(ctx, x1, y1, x2, y2, color, lw = 1.2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 4) return;
+        const ux = dx / len, uy = dy / len;
+        const h = 6.5, w = 3.5;
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 + ux * h - uy * w, y1 + uy * h + ux * w);
+        ctx.lineTo(x1 + ux * h + uy * w, y1 + uy * h - ux * w);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - ux * h - uy * w, y2 - uy * h + ux * w);
+        ctx.lineTo(x2 - ux * h + uy * w, y2 - uy * h - ux * w);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      // ---------- View Switching ----------
+      function setView(v) {
+        state.view = v;
+        const isSim = v === 'sim';
+        tabSim.classList.toggle('active', isSim);
+        tabSim.setAttribute('aria-pressed', String(isSim));
+        tabProof.classList.toggle('active', !isSim);
+        tabProof.setAttribute('aria-pressed', String(!isSim));
+        viewSim.classList.toggle('active', isSim);
+        viewProof.classList.toggle('active', !isSim);
+
+        headerRegimePill.style.display = isSim ? 'inline-flex' : 'none';
+        headerParamPill.style.display = isSim ? 'none' : 'inline-flex';
+
+        if (isSim) {
+          requestAnimationFrame(() => renderAll());
+        } else {
+          updateProofStrip(analyzeAt(state.n, state.D));
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }
+
+      // ---------- Render Main Simulation ----------
+      function renderSim() {
+        const size = resizeCanvas(simCanvas, simCtx);
+        if (!size) return;
+        const { width, height } = size;
+        const ctx = simCtx;
+        const vt = computeTransform(width, height);
+        viewTransform = vt;
+
+        const { n, D } = state;
+        const info = analyzeAt(n, D);
+        const dExact = computeDExact(n);
+        const dS = dSuff(n);
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        const ox = vt.toX(0);
+        const oy = vt.toY(0);
+
+        // Optical axis
+        ctx.save();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ox, vt.toY(vt.yMin));
+        ctx.lineTo(ox, vt.toY(vt.yMax));
+        ctx.stroke();
+        ctx.restore();
+
+        // Hemisphere
+        const rPx = vt.scale;
+        ctx.save();
+        const grad = ctx.createRadialGradient(ox, oy - rPx * 0.25, rPx * 0.1, ox, oy, rPx);
+        grad.addColorStop(0, 'rgba(186,230,253,0.40)');
+        grad.addColorStop(1, 'rgba(125,211,252,0.22)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(ox, oy, rPx, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Rays
+        const numRays = 36;
+        const yIncStart = -0.34;
+        for (let i = 0; i <= numRays; i++) {
+          const x0 = (-1 + (2 * i) / numRays) * 0.985;
+          if (Math.abs(x0) < 1e-4) continue;
+          const absX = Math.abs(x0);
+          const sgn = Math.sign(x0);
+
+          if (absX >= 1 / n) {
+            if (!state.showTIR) continue;
+            const path = traceTIRRay(x0, n, 12);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(124,58,237,0.32)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            path.forEach((pt, idx) => {
+              const sx = vt.toX(pt.x), sy = vt.toY(pt.y);
+              if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+            });
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            const th = Math.asin(absX);
+            const yh = Math.cos(th);
+            const xEnd = sgn * xOnScreen(th, n, D);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(37,99,235,0.32)';
+            ctx.lineWidth = 1.05;
+            ctx.beginPath();
+            ctx.moveTo(vt.toX(x0), vt.toY(yIncStart));
+            ctx.lineTo(vt.toX(x0), vt.toY(yh));
+            ctx.lineTo(vt.toX(xEnd), vt.toY(D));
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Incoming upward arrowheads
+        ctx.save();
+        ctx.fillStyle = 'rgba(37,99,235,0.6)';
+        [-0.75, -0.35, 0.35, 0.75].forEach((xr) => {
+          const ax = vt.toX(xr), ay = vt.toY(-0.18);
+          ctx.beginPath();
+          ctx.moveTo(ax, ay - 5);
+          ctx.lineTo(ax - 3.2, ay + 2);
+          ctx.lineTo(ax + 3.2, ay + 2);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // Highlight critical ray (red)
+        const thCrit = Math.max(1e-5, info.thetaC - EPS_CRIT);
+        const x0c = Math.sin(thCrit), yHitC = Math.cos(thCrit), xEndC = xOnScreen(thCrit, n, D);
+        ctx.save();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2.2;
+        [-1, 1].forEach((sgn) => {
+          ctx.beginPath();
+          ctx.moveTo(vt.toX(sgn * x0c), vt.toY(yIncStart));
+          ctx.lineTo(vt.toX(sgn * x0c), vt.toY(yHitC));
+          ctx.lineTo(vt.toX(sgn * xEndC), vt.toY(D));
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Highlight actual farthest uncrossed ray (orange) in transition/inversion zone
+        if (!info.isCritWinning && D > info.yfc && info.maxUncrossed > info.critAbs + 1e-4) {
+          const thU = info.thetaUncrossed;
+          const x0u = Math.sin(thU), yHitU = Math.cos(thU), xEndU = xOnScreen(thU, n, D);
+          ctx.save();
+          ctx.strokeStyle = '#ea580c';
+          ctx.lineWidth = 2.3;
+          [-1, 1].forEach((sgn) => {
+            ctx.beginPath();
+            ctx.moveTo(vt.toX(sgn * x0u), vt.toY(yIncStart));
+            ctx.lineTo(vt.toX(sgn * x0u), vt.toY(yHitU));
+            ctx.lineTo(vt.toX(sgn * xEndU), vt.toY(D));
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // Hover / preset single-ray probe (+ optional normal)
+        if (state.probeTheta !== null && state.probeTheta < info.thetaC - 1e-5) {
+          const thP = state.probeTheta;
+          const sgn = state.probeSide;
+          const x0p = Math.sin(thP), yHitP = Math.cos(thP), xEndP = xOnScreen(thP, n, D);
+          ctx.save();
+          if (state.showNormal) {
+            ctx.strokeStyle = 'rgba(15,118,110,0.45)';
+            ctx.lineWidth = 1.1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(vt.toX(sgn * x0p * 1.32), vt.toY(yHitP * 1.32));
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.strokeStyle = '#0f766e';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(vt.toX(sgn * x0p), vt.toY(yIncStart));
+          ctx.lineTo(vt.toX(sgn * x0p), vt.toY(yHitP));
+          ctx.lineTo(vt.toX(sgn * xEndP), vt.toY(D));
+          ctx.stroke();
+          ctx.fillStyle = '#0f766e';
+          ctx.beginPath();
+          ctx.arc(vt.toX(sgn * xEndP), vt.toY(D), 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Optional focus markers
+        if (state.showFocus) {
+          if (3.0 >= vt.yMin && 3.0 <= vt.yMax && Math.abs(info.yf0 - 3.0) > 0.06) {
+            const y3 = vt.toY(3.0);
+            ctx.save();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.moveTo(ox - 24, y3); ctx.lineTo(ox + 24, y3); ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'italic 11.5px Cambria Math, Times New Roman, serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText('3R', ox + 28, y3);
+            ctx.restore();
+          }
+
+          if (info.yfc >= vt.yMin && info.yfc <= vt.yMax) {
+            const sy = vt.toY(info.yfc);
+            ctx.save();
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath(); ctx.arc(ox, sy, 4.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.font = 'italic 600 11.5px Cambria Math, Times New Roman, serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(`y_f(θc) = ${info.yfc.toFixed(2)}R`, ox + 8, sy);
+            ctx.restore();
+          }
+
+          if (info.yf0 <= vt.yMax && info.yf0 >= vt.yMin) {
+            const sy = vt.toY(info.yf0);
+            ctx.save();
+            ctx.fillStyle = '#059669';
+            ctx.beginPath(); ctx.arc(ox, sy, 4.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
+            const dy = Math.abs(vt.toY(info.yfc) - sy) < 16 ? -14 : 0;
+            ctx.font = 'italic 600 11.5px Cambria Math, Times New Roman, serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(`y_f(0) = ${info.yf0.toFixed(2)}R`, ox + 8, sy + dy);
+            ctx.restore();
+          }
+        }
+
+        // Screen S
+        const syD = vt.toY(D);
+        const sLeft = vt.toX(-1.35);
+        const sRight = vt.toX(1.35);
+        ctx.save();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(sLeft, syD); ctx.lineTo(sRight, syD); ctx.stroke();
+
+        // Bright region highlight bar
+        ctx.strokeStyle = info.isCritWinning ? '#059669' : (D > info.yfc ? '#ea580c' : '#2563eb');
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(vt.toX(-info.maxR), syD);
+        ctx.lineTo(vt.toX(info.maxR), syD);
+        ctx.stroke();
+
+        // Dots on screen S
+        if (D > info.yfc && !info.isCritWinning) {
+          [-1, 1].forEach((sgn) => {
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath(); ctx.arc(vt.toX(sgn * info.critAbs), syD, 4.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+
+            ctx.fillStyle = '#ea580c';
+            ctx.beginPath(); ctx.arc(vt.toX(sgn * info.maxR), syD, 5.8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
+          });
+        } else {
+          [-1, 1].forEach((sgn) => {
+            ctx.fillStyle = info.isCritWinning ? '#dc2626' : '#2563eb';
+            ctx.beginPath(); ctx.arc(vt.toX(sgn * info.maxR), syD, 4.8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.3; ctx.stroke();
+          });
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'italic 600 13.5px Cambria Math, Times New Roman, serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+        ctx.fillText('S', sLeft + 2, syD - 8);
+
+        ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+        ctx.fillStyle = info.isCritWinning ? '#047857' : (D > info.yfc ? '#c2410c' : '#1d4ed8');
+        ctx.fillText(`r = ${info.maxR.toFixed(3)}R`, Math.min(sRight - 72, vt.toX(info.maxR) + 8), syD - 8);
+        ctx.restore();
+
+        // Dimension arrow D on right
+        const dimX = vt.toX(1.50);
+        ctx.save();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(vt.toX(1.02), oy); ctx.lineTo(dimX + 8, oy);
+        ctx.moveTo(sRight + 4, syD); ctx.lineTo(dimX + 8, syD);
+        ctx.stroke();
+        drawDoubleArrow(ctx, dimX, oy, dimX, syD, '#334155', 1.25);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'italic 600 13.5px Cambria Math, Times New Roman, serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText('D', dimX + 7, (oy + syD) / 2);
+        ctx.restore();
+
+        // Labels O, R, n
+        ctx.save();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(ox, oy, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'italic 600 13px Cambria Math, Times New Roman, serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText('O', ox + 5, oy + 5);
+
+        const radA = (135 * Math.PI) / 180;
+        const rx = ox + Math.cos(radA) * rPx, ry = oy - Math.sin(radA) * rPx;
+        drawDoubleArrow(ctx, ox, oy, rx, ry, '#334155', 1.15);
+        ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+        ctx.fillText('R', (ox + rx) / 2 - 4, (oy + ry) / 2 - 2);
+
+        ctx.fillStyle = '#0369a1';
+        ctx.font = 'italic 600 14px Cambria Math, Times New Roman, serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('n', ox + rPx * 0.34, oy - rPx * 0.36);
+        ctx.restore();
+
+        updateUI(info, dExact, dS);
+      }
+
+      // ---------- Render Verification Charts ----------
+      function renderChart() {
+        const size = resizeCanvas(chartCanvas, chartCtx);
+        if (!size) return;
+        const { width, height } = size;
+        const ctx = chartCtx;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        const padL = 36, padR = 12, padT = 14, padB = 26;
+        const cw = Math.max(40, width - padL - padR);
+        const ch = Math.max(40, height - padT - padB);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(padL, padT, cw, ch);
+
+        const { n, D } = state;
+        const info = analyzeAt(n, D);
+        const dExact = computeDExact(n);
+
+        if (state.chartTab === 'xtheta') {
+          const thetaMax = info.thetaC;
+          const yMax = Math.max(0.5, info.maxR * 1.18, info.critAbs * 1.18);
+          const tx = (th) => padL + (th / thetaMax) * cw;
+          const ty = (v) => padT + ch - (v / yMax) * ch;
+
+          ctx.fillStyle = '#64748b'; ctx.font = '10.5px sans-serif';
+          ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          for (let g = 0; g <= 2; g++) {
+            const gv = (yMax * g) / 2;
+            const gy = ty(gv);
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + cw, gy); ctx.stroke();
+            ctx.fillText(gv.toFixed(1), padL - 5, gy);
+          }
+
+          ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText('0°', padL, padT + ch + 5);
+          ctx.fillText(`${((thetaMax * 180) / Math.PI).toFixed(1)}°`, padL + cw - 4, padT + ch + 5);
+          ctx.fillText('θ', padL + cw / 2, padT + ch + 6);
+
+          let prev = null;
+          for (let i = 0; i <= 220; i++) {
+            const th = (i / 220) * Math.max(1e-5, thetaMax - EPS_CRIT);
+            const x = xOnScreen(th, n, D);
+            const px = tx(th), py = ty(Math.abs(x));
+            if (prev) {
+              ctx.strokeStyle = x < 0 ? '#dc2626' : '#2563eb';
+              ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.moveTo(prev.px, prev.py); ctx.lineTo(px, py); ctx.stroke();
+            }
+            prev = { px, py };
+          }
+
+          if (state.probeTheta !== null && state.probeTheta < thetaMax) {
+            const px = tx(state.probeTheta);
+            const py = ty(Math.abs(xOnScreen(state.probeTheta, n, D)));
+            ctx.fillStyle = '#0f766e';
+            ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(tx(Math.max(1e-5, thetaMax - EPS_CRIT)), ty(info.critAbs), 4.2, 0, Math.PI * 2); ctx.fill();
+          if (!info.isCritWinning && D > info.yfc) {
+            ctx.fillStyle = '#ea580c';
+            ctx.beginPath(); ctx.arc(tx(info.thetaStar), ty(info.maxR), 4.8, 0, Math.PI * 2); ctx.fill();
+          }
+          chartNote.innerHTML = '藍線：未過軸（<span class="m">y<sub>f</sub></span> ≥ <span class="m">D</span>）　紅線：已過軸（<span class="m">y<sub>f</sub></span> &lt; <span class="m">D</span>）';
+        } else {
+          const dMin = 1.0, dMax = 4.0;
+          const yMax = Math.max(1.2, optDValue(n, dMax) * 1.08, 1.0);
+          const tx = (d) => padL + ((d - dMin) / (dMax - dMin)) * cw;
+          const ty = (r) => padT + ch - (Math.min(yMax, Math.max(0, r)) / yMax) * ch;
+
+          // Shade inversion zone
+          const x1 = Math.max(padL, tx(info.yfc)), x2 = Math.min(padL + cw, tx(dExact));
+          if (x2 > x1) {
+            ctx.fillStyle = 'rgba(251,146,60,0.20)';
+            ctx.fillRect(x1, padT, x2 - x1, ch);
+          }
+
+          ctx.fillStyle = '#64748b'; ctx.font = '10.5px sans-serif';
+          ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          for (let g = 0; g <= 2; g++) {
+            const gv = (yMax * g) / 2;
+            const gy = ty(gv);
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + cw, gy); ctx.stroke();
+            ctx.fillText(gv.toFixed(1), padL - 5, gy);
+          }
+
+          ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          [1, 2, 3, 4].forEach((dv) => ctx.fillText(`${dv}R`, tx(dv), padT + ch + 5));
+
+          // Reference lines: yf(0) & 3R
+          if (info.yf0 >= dMin && info.yf0 <= dMax) {
+            ctx.save(); ctx.strokeStyle = 'rgba(5,150,105,0.45)'; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.moveTo(tx(info.yf0), padT); ctx.lineTo(tx(info.yf0), padT + ch); ctx.stroke();
+            ctx.restore();
+          }
+          ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,0.45)'; ctx.setLineDash([2, 3]);
+          ctx.beginPath(); ctx.moveTo(tx(3.0), padT); ctx.lineTo(tx(3.0), padT + ch); ctx.stroke();
+          ctx.restore();
+
+          // Option (D) dashed red
+          ctx.save(); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+          const ds = Math.max(dMin, info.yfc);
+          if (ds <= dMax) {
+            ctx.beginPath(); ctx.moveTo(tx(ds), ty(Math.max(0, optDValue(n, ds)))); ctx.lineTo(tx(dMax), ty(optDValue(n, dMax))); ctx.stroke();
+          }
+          ctx.restore();
+
+          // True r(D) solid dark slate
+          ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= 70; i++) {
+            const dv = dMin + ((dMax - dMin) * i) / 70;
+            const rv = analyzeAt(n, dv).maxR;
+            const px = tx(dv), py = ty(rv);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Current D marker
+          const cxD = tx(D);
+          ctx.fillStyle = info.isCritWinning ? '#059669' : '#ea580c';
+          ctx.beginPath(); ctx.arc(cxD, ty(info.maxR), 4.6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+
+          chartNote.innerHTML = '實線：實際 <span class="m">r</span>(<span class="m">D</span>)　紅虛線：選項 (D)　淡橘底：過渡反轉區';
+        }
+      }
+
+      // ---------- UI Sync ----------
+      function updateProofStrip(info) {
+        pLiveN.textContent = state.n.toFixed(2);
+        pLiveD.textContent = `${state.D.toFixed(2)}R`;
+        pLiveYfc.textContent = `${info.yfc.toFixed(2)}R`;
+        pLiveYf0.textContent = `${info.yf0.toFixed(2)}R`;
+        pLiveR.textContent = `${info.maxR.toFixed(3)}R`;
+        pLiveOptD.textContent = `${info.critVal.toFixed(3)}R`;
+        headerParamText.textContent = `n = ${state.n.toFixed(2)}，D = ${state.D.toFixed(2)}R`;
+      }
+
+      function updateUI(info, dExact, dS) {
+        valN.textContent = state.n.toFixed(2);
+        valD.textContent = state.D.toFixed(2);
+        metricActual.textContent = info.maxR.toFixed(3);
+        metricActualSub.innerHTML = `主導角 <span class="m">θ</span><sub>max</sub> = ${((info.thetaStar * 180) / Math.PI).toFixed(1)}°`;
+        metricOptD.textContent = info.critVal.toFixed(3);
+        metricRange.textContent = `${info.yfc.toFixed(2)} ～ ${info.yf0.toFixed(2)} R`;
+        metricThetaC.textContent = `${((info.thetaC * 180) / Math.PI).toFixed(1)}°`;
+        metricGt3.textContent = state.D > 3.0 ? '是' : '否';
+        metricThresh.textContent = `轉折 ${dExact.toFixed(2)} / 充分 ${dS.toFixed(2)} R`;
+
+        statusBanner.className = 'status-banner';
+        headerRegimePill.className = 'header-pill';
+        cardOptD.className = 'metric';
+
+        if (state.D <= info.yfc) {
+          statusBanner.classList.add('pill-uncrossed');
+          headerRegimePill.classList.add('pill-uncrossed');
+          headerRegimeText.textContent = '均未過軸';
+          statusText.textContent = '均未過軸：所有折射光線尚未過軸，選項 (D) 為負值無意義';
+          cardOptD.classList.add('neg');
+          metricOptDSub.textContent = '負值（臨界光線未過軸）';
+        } else if (!info.isCritWinning) {
+          statusBanner.classList.add('pill-inversion');
+          headerRegimePill.classList.add('pill-inversion');
+          headerRegimeText.textContent = '過渡反轉區';
+          statusText.textContent = '過渡反轉區：內側未過軸光線打得比臨界光線更遠';
+          cardOptD.classList.add('warn');
+          metricOptDSub.innerHTML = `≠ 實際 <span class="m">r</span>（差 ${(info.maxR - info.critVal).toFixed(3)}R）`;
+        } else if (state.D < info.yf0) {
+          statusBanner.classList.add('pill-safe');
+          headerRegimePill.classList.add('pill-safe');
+          headerRegimeText.textContent = '臨界光線主導';
+          statusText.textContent = '臨界光線主導：未達近軸焦點，但選項 (D) 已為最大邊界';
+          cardOptD.classList.add('ok');
+          metricOptDSub.innerHTML = '＝ 實際 <span class="m">r</span>';
+        } else {
+          statusBanner.classList.add('pill-all');
+          headerRegimePill.classList.add('pill-all');
+          headerRegimeText.textContent = '全部已過軸';
+          statusText.textContent = '全部已過軸：所有折射光線皆已穿過光軸，選項 (D) 嚴格成立';
+          cardOptD.classList.add('ok');
+          metricOptDSub.innerHTML = '＝ 實際 <span class="m">r</span>（嚴格成立）';
+        }
+
+        updateProofStrip(info);
+      }
+
+      function renderAll() {
+        renderSim();
+        renderChart();
+      }
+
+      // ---------- Events ----------
+      tabSim.addEventListener('click', () => setView('sim'));
+      tabProof.addEventListener('click', () => setView('proof'));
+      btnBackToSim.addEventListener('click', () => setView('sim'));
+
+      function clearPresets() { presetBtns.forEach(b => b.classList.remove('active')); }
+
+      sliderN.addEventListener('input', () => {
+        state.n = parseFloat(sliderN.value);
+        state.probeTheta = null;
+        clearPresets();
+        renderAll();
+      });
+      sliderD.addEventListener('input', () => {
+        state.D = parseFloat(sliderD.value);
+        clearPresets();
+        renderAll();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.n = parseFloat(btn.dataset.n);
+          state.D = parseFloat(btn.dataset.d);
+          sliderN.value = state.n.toFixed(2);
+          sliderD.value = state.D.toFixed(2);
+          state.probeTheta = null;
+          clearPresets();
+          btn.classList.add('active');
+          renderAll();
+        });
+      });
+
+      jumpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.n = parseFloat(btn.dataset.jumpN);
+          state.D = parseFloat(btn.dataset.jumpD);
+          sliderN.value = state.n.toFixed(2);
+          sliderD.value = state.D.toFixed(2);
+          clearPresets();
+          if (btn.dataset.jumpProbe) {
+            state.probeTheta = (parseFloat(btn.dataset.jumpProbe) * Math.PI) / 180;
+            state.probeSide = 1;
+          } else {
+            state.probeTheta = null;
+          }
+          setView('sim');
+        });
+      });
+
+      togTIR.addEventListener('click', () => {
+        state.showTIR = !state.showTIR;
+        togTIR.classList.toggle('on', state.showTIR);
+        renderSim();
+      });
+      togNormal.addEventListener('click', () => {
+        state.showNormal = !state.showNormal;
+        togNormal.classList.toggle('on', state.showNormal);
+        renderSim();
+      });
+      togFocus.addEventListener('click', () => {
+        state.showFocus = !state.showFocus;
+        togFocus.classList.toggle('on', state.showFocus);
+        renderSim();
+      });
+
+      chartTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          chartTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.chartTab = tab.dataset.chart;
+          renderChart();
+        });
+      });
+
+      function getPointerPos(e) {
+        const rect = simCanvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      simCanvas.addEventListener('pointerdown', (e) => {
+        if (!viewTransform) return;
+        const pos = getPointerPos(e);
+        if (Math.abs(pos.y - viewTransform.toY(state.D)) < 16) {
+          state.draggingScreen = true;
+          simCanvas.setPointerCapture(e.pointerId);
+          simCanvas.style.cursor = 'ns-resize';
+        }
+      });
+
+      simCanvas.addEventListener('pointermove', (e) => {
+        if (!viewTransform) return;
+        const pos = getPointerPos(e);
+        if (state.draggingScreen) {
+          const newD = Math.max(1.05, Math.min(4.00, viewTransform.toWY(pos.y)));
+          state.D = Math.round(newD * 100) / 100;
+          sliderD.value = state.D.toFixed(2);
+          clearPresets();
+          probeTip.style.display = 'none';
+          renderAll();
+          return;
+        }
+
+        simCanvas.style.cursor = Math.abs(pos.y - viewTransform.toY(state.D)) < 14 ? 'ns-resize' : 'default';
+
+        const wx = viewTransform.toWX(pos.x);
+        const wy = viewTransform.toWY(pos.y);
+        const absX = Math.abs(wx);
+        if (wy >= -0.35 && wy <= 1.05 && absX < 1 / state.n - 1e-4) {
+          const th = Math.asin(absX);
+          const alpha = Math.asin(Math.min(1, state.n * Math.sin(th)));
+          const beta = alpha - th;
+          const yf = yfOfTheta(th, state.n);
+          const xHit = Math.abs(xOnScreen(th, state.n, state.D));
+          state.probeTheta = th;
+          state.probeSide = wx >= 0 ? 1 : -1;
+
+          probeTip.innerHTML =
+            `<span class="m">θ</span> = ${((th * 180) / Math.PI).toFixed(1)}°　<span class="m">α</span> = ${((alpha * 180) / Math.PI).toFixed(1)}°<br>` +
+            `<span class="m">β</span> = ${((beta * 180) / Math.PI).toFixed(1)}°　<span class="m">y<sub>f</sub></span> = ${yf.toFixed(2)}R<br>` +
+            `|<span class="m">x</span>| = ${xHit.toFixed(3)}R`;
+          probeTip.style.display = 'block';
+          const paneRect = simCanvas.getBoundingClientRect();
+          probeTip.style.left = `${Math.min(paneRect.width - 140, Math.max(10, pos.x + 14))}px`;
+          probeTip.style.top = `${Math.max(46, pos.y - 62)}px`;
+          renderAll();
+        } else if (state.probeTheta !== null) {
+          state.probeTheta = null;
+          probeTip.style.display = 'none';
+          renderAll();
+        }
+      });
+
+      simCanvas.addEventListener('pointerup', (e) => {
+        if (state.draggingScreen) {
+          state.draggingScreen = false;
+          try { simCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          simCanvas.style.cursor = 'default';
+        }
+      });
+
+      simCanvas.addEventListener('pointerleave', () => {
+        state.draggingScreen = false;
+        probeTip.style.display = 'none';
+      });
+
+      // ResizeObserver for crisp redraw on container resize or view toggle
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => {
+          if (state.view === 'sim') renderAll();
+        });
+        ro.observe(simCanvas.parentElement);
+      } else {
+        window.addEventListener('resize', () => {
+          if (state.view === 'sim') renderAll();
+        });
+      }
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
